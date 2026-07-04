@@ -8,6 +8,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > ⚠️ **Beta / pre-release (v0.x).** GOG Vault is still early and changing fast, and updates may include
 > **one-way database migrations**. Back up before upgrading — see [Updating](docs/updating.md).
 
+## [0.9.0] - 2026-07-04
+
+### Added
+
+- **Update notifications.** GOG Vault now tells you when a newer version of itself is available — a
+  dismissible pill in the sidebar (links to the release notes), plus an optional push through your
+  webhook channels (Discord / Slack / ntfy). It checks the public GitHub releases once a day: one
+  anonymous request, nothing about your library ever leaves the box, and a one-click off switch in
+  **Settings → General**.
+- **Repair all from Integrity.** The Integrity page has a **Repair all** button that repairs every
+  partial or corrupt game in one click (hidden when nothing needs repair).
+
+### Changed
+
+- **A calmer, honest Overview.** The home page raises a red alarm only when something is actually
+  corrupted (no more crying wolf on a healthy library), and its stat cards now add up to a clean
+  partition — Backed up · Left to finish · Corrupted · Unavailable — of your whole library.
+- **"Unavailable" backups read as a distinct blocked state.** A pack whose bonus content GOG won't
+  serve now shows its own hatched badge (clearly not the same as "Not backed up"), and its detail lists
+  exactly which files GOG won't serve.
+- **A backed-up game's main button is now Verify** — the quick, safe, read-only check — instead of a
+  dead "Up to date" pill.
+- **"Restore" is now "Export."** The action that pulls backed-up files out to local disk is renamed to
+  better describe it: a non-destructive extraction, not a write-back.
+- **Clearer, more consistent wording** across Collections, the game detail, and the two progress donuts
+  (each now labeled with what it measures, so they can't be read two different ways).
+- **Collections read as sets of games.** Single-item "packs of one" are hidden, an expanded pack shows
+  how many items it covers, and pack cards note that the games inside are also in your Library.
+- **Re-download now clearly warns it's destructive** — a red confirm dialog that names the delete-first
+  risk, relabeled **Delete & re-download**.
+
+### Fixed
+
+- **A backup that stored no files no longer reports "Completed."** When every file of a game returns an
+  error from GOG, you now see a neutral **"No files backed up"** outcome instead of a misleading green
+  success.
+- **The Activity view no longer shows raw internal error text** — a failed job reads a plain "check the
+  Logs page" line, with the full technical detail kept in the Logs.
+- **More readable secondary text** — muted labels, timestamps, and captions were brightened to meet
+  WCAG AA contrast across all seven themes.
+- **The storage trend chart no longer draws a fake line from a single data point,** and mobile Activity
+  job titles wrap instead of being cut off.
+- **Assorted Library, Integrity, and Overview layout polish.**
+
 ## [0.8.0] - 2026-06-30
 
 ### Added

@@ -42,13 +42,15 @@ screen. It's fully responsive, so it works on phones and tablets too.
 - **Filter, sort & search** — narrow the Library by genre, backup status, type, and platform (with live
   counts), search by title / developer / publisher, and sort by release date or most recently backed up.
 - **Backup & update detection** — download your installers; get told when GOG has a newer build.
+- **Update notifications** — a heads-up (in-app pill, plus an optional webhook) when a newer version of
+  GOG Vault itself is available.
 - **One-click "Sync & back up"** — from the Overview, sync and then back up everything that needs it in
   one go, after a confirm showing the size and game count; watch (or stop) it live in Activity.
 - **Built-in download manager** — watch every backup download live in an Activity **Queue**, see what's
   waiting, follow per-game progress on each cover, and **stop a whole scheduled run** in one click.
   Optionally **back up several games in parallel** (Settings → General; default 1).
 - **Integrity verify + repair** — checksums your archive and re-fetches anything corrupt or missing.
-- **Restore helper** — stream any archived file back out when you need it.
+- **Export helper** — stream any archived file back out to local disk when you need it.
 - **Scheduler & notifications** — automatic syncs/backups, with webhook alerts.
 - **Image archival** — caches each game's art locally so the UI keeps working through GOG CDN changes.
 - **Make it yours** — pick from 7 UI **themes** (a flat _Classic_ plus six chamfered palettes) and an
