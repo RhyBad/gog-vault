@@ -8,6 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > ⚠️ **Beta / pre-release (v0.x).** GOG Vault is still early and changing fast, and updates may include
 > **one-way database migrations**. Back up before upgrading — see [Updating](docs/updating.md).
 
+## [0.10.1] - 2026-12-21
+
+### Fixed
+
+- **A game is no longer backed up again every night after a GOG update removed files from it.** When
+  an installer shrank (e.g. Cyberpunk 2077: Phantom Liberty, 11 parts → 9), leftover records kept
+  flagging it "Update available", so each scheduled run re-checked it. Heals on the next sync.
+
+### Security
+
+- **Dependency patches.** NestJS 11.2.14, BullMQ 5.81.6 and React Router 7.18.8, plus pinned fixes for
+  `multer`, `body-parser`, `proxy-addr`, `qs` and others, clear every critical and high advisory.
+- **Patched images.** The api, worker and web images now apply Alpine security updates at build time,
+  and api/worker no longer ship npm. A scan of the v0.10.1 images found no known vulnerabilities
+  (v0.10.0: 2 critical and 47 high in the api image). Pulling the update also refreshes the Postgres
+  and Redis images.
+
 ## [0.10.0] - 2026-12-21
 
 ### Added
@@ -411,5 +428,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   own DRM-free GOG installers: library sync, downloads/backup, integrity verify + repair, scope
   filters, scheduler, update detection, webhook notifications, storage insights, activity log,
   restore helper, and cover-art/metadata. Licensed Apache-2.0.
-</content>
-</invoke>
