@@ -50,7 +50,8 @@ screen. It's fully responsive, so it works on phones and tablets too.
   waiting, follow per-game progress on each cover, and **stop a whole scheduled run** in one click.
   Optionally **back up several games in parallel** (Settings → General; default 1).
 - **Integrity verify + repair** — checksums your archive and re-fetches anything corrupt or missing.
-- **Export helper** — stream any archived file back out to local disk when you need it.
+- **Export** — pick the installers for your OS (game, DLC, bonus content) and download them back out
+  to local disk in one go.
 - **Scheduler & notifications** — automatic syncs/backups, with webhook alerts.
 - **Image archival** — caches each game's art locally so the UI keeps working through GOG CDN changes.
 - **Make it yours** — pick from 7 UI **themes** (a flat _Classic_ plus six chamfered palettes) and an

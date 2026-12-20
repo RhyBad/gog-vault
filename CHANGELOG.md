@@ -8,6 +8,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > ⚠️ **Beta / pre-release (v0.x).** GOG Vault is still early and changing fast, and updates may include
 > **one-way database migrations**. Back up before upgrading — see [Updating](docs/updating.md).
 
+## [0.10.0] - 2026-12-21
+
+### Added
+
+- **Bulk export.** Tick what you need in the Export dialog — per row, per section, or with a Quick
+  select — and download it all with one button (one browser download per file; your browser may ask
+  once to allow multiple downloads).
+- **A game's DLC in its Export.** Exporting a base game now lists its owned DLC installers too, and a
+  DLC's own export links back to its base game.
+
+### Changed
+
+- **A readable Export dialog.** Files are grouped into Game / DLC / Bonus content with one row per
+  installer (a multi-part installer is a single row), each tagged with its OS and language; a
+  Windows / macOS / Linux switch preselects what fits your device.
+
+### Fixed
+
+- **Export no longer lists files it can't hand back.** Bonus content GOG refuses to serve and
+  superseded older versions are left out of the list.
+
 ## [0.9.0] - 2026-07-04
 
 ### Added
