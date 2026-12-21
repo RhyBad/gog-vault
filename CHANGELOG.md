@@ -8,6 +8,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > ⚠️ **Beta / pre-release (v0.x).** GOG Vault is still early and changing fast, and updates may include
 > **one-way database migrations**. Back up before upgrading — see [Updating](docs/updating.md).
 
+## [0.11.1] - 2026-12-22
+
+### Added
+
+- **Older versions of a game.** A game's More menu gets an "Older versions" entry when older
+  installers are stored. It lists them, and lets you download or delete the ones you tick.
+
+### Changed
+
+- **Storage shows what is really on disk.** The page now leads with "On disk", which includes older
+  versions. Files, the trend chart, By type and Largest games split into current backups and older
+  versions, and the parts add up.
+- **Sizes in TB show two decimals**, so totals and their parts visibly match.
+- **The More menu reads the same in every state.** Each entry now has an icon and one line saying
+  what it does, or why it is unavailable. "Back up again" is shown in the error colour.
+
+### Fixed
+
+- **Game files are told apart.** Each file in a game's window now shows its OS, and its language
+  when the game ships more than one. Files outside your backup scope are folded behind one line.
+- **Sizes count only what is backed up.** "Backup size" and the sizes in Library and Collections no
+  longer add installers for other systems or languages that your backup scope leaves out.
+- **"Library backed up" no longer passes 100%.** It counts current files only.
+- **Trend chart on phones.** The last month's label is no longer cut off.
+
 ## [0.11.0] - 2026-12-21
 
 > **⚠️ Two things to know before you update.**

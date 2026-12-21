@@ -24,16 +24,16 @@ local archive of the DRM-free installers and bonus content **you already own**.
 
 A Plex-style dashboard for your GOG library — a safety-first home page, a cover-art grid with
 backup-status badges, a game-detail view with nested DLC/extras, a Download dialog to get your files
-back, an Integrity (verify/repair) screen, and a Storage page that shows what you can reclaim. It's
+back, an Integrity (verify/repair) screen, and a Storage page that shows what is really on disk. It's
 fully responsive, so it works on phones and tablets too.
 
-|                       **Overview** — Sync & back up                        |               **Library** — filter, sort & search                |
-| :------------------------------------------------------------------------: | :--------------------------------------------------------------: |
-|     [![Overview](screenshots/overview.png)](screenshots/overview.png)      |  [![Library](screenshots/library.png)](screenshots/library.png)  |
-|                 **Game detail** — DLC, extras & actions                    |           **Download** — get your installers back out            |
+|                       **Overview** — Sync & back up                        |                **Library** — filter, sort & search                |
+| :------------------------------------------------------------------------: | :---------------------------------------------------------------: |
+|     [![Overview](screenshots/overview.png)](screenshots/overview.png)      |  [![Library](screenshots/library.png)](screenshots/library.png)   |
+|                  **Game detail** — DLC, extras & actions                   |            **Download** — get your installers back out            |
 | [![Game detail](screenshots/game-detail.png)](screenshots/game-detail.png) | [![Download](screenshots/download.png)](screenshots/download.png) |
-|                     **Integrity** — verify & repair                        |        **Reclaim space** — review leftover old versions          |
-|   [![Integrity](screenshots/integrity.png)](screenshots/integrity.png)     | [![Reclaim space](screenshots/reclaim.png)](screenshots/reclaim.png) |
+|                      **Integrity** — verify & repair                       |         **Storage** — current backups and older versions          |
+|    [![Integrity](screenshots/integrity.png)](screenshots/integrity.png)    |  [![Storage](screenshots/storage.png)](screenshots/storage.png)   |
 
 <sub>Click any shot to open it full size.</sub>
 
@@ -48,6 +48,8 @@ fully responsive, so it works on phones and tablets too.
 - **Version retention + Reclaim space** — keep only the latest version of each game (default), one
   previous, or all, globally or per game. Old installers already on disk are listed for you to review
   before anything is deleted.
+- **Storage that matches the disk** — see what is really on disk, split into current backups and older
+  versions. A game's older versions can be downloaded or deleted from its More menu.
 - **Update notifications** — a heads-up (in-app pill, plus an optional webhook) when a newer version of
   GOG Vault itself is available, with a **Check now** button in Settings.
 - **One-click "Sync & back up"** — from the Overview, sync and then back up everything that needs it in
@@ -149,15 +151,15 @@ including installing Docker.
 Only **two** values are required; everything else has a sane default. Full reference:
 [`docs/configuration.md`](docs/configuration.md).
 
-| Variable             | Required |   Default   | What it does                                                   |
-| -------------------- | :------: | :---------: | ------------------------------------------------------------- |
-| `POSTGRES_PASSWORD`  | **yes**  |      —      | Database password (internal to the stack).                    |
-| `APP_ENCRYPTION_KEY` | **yes**  |      —      | Base64 32-byte key encrypting your GOG tokens at rest.        |
-| `ARCHIVE_HOST_PATH`  |    no    | `./archive` | Where your backups + art are written — point at a big disk.   |
-| `DB_HOST_PATH`       |    no    |   `./db`    | Host path for the PostgreSQL data dir — small but precious.    |
-| `WEB_PORT`           |    no    |   `8080`    | Host port for the web UI.                                     |
-| `TZ`                 |    no    |    `UTC`    | Timezone schedule cron times run in — set e.g. `Asia/Seoul`.  |
-| `GV_VERSION`         |    no    |  `latest`   | `latest`, one release (`vX.Y.Z`) or a release line (`vX.Y`).  |
+| Variable             | Required |   Default   | What it does                                                 |
+| -------------------- | :------: | :---------: | ------------------------------------------------------------ |
+| `POSTGRES_PASSWORD`  | **yes**  |      —      | Database password (internal to the stack).                   |
+| `APP_ENCRYPTION_KEY` | **yes**  |      —      | Base64 32-byte key encrypting your GOG tokens at rest.       |
+| `ARCHIVE_HOST_PATH`  |    no    | `./archive` | Where your backups + art are written — point at a big disk.  |
+| `DB_HOST_PATH`       |    no    |   `./db`    | Host path for the PostgreSQL data dir — small but precious.  |
+| `WEB_PORT`           |    no    |   `8080`    | Host port for the web UI.                                    |
+| `TZ`                 |    no    |    `UTC`    | Timezone schedule cron times run in — set e.g. `Asia/Seoul`. |
+| `GV_VERSION`         |    no    |  `latest`   | `latest`, one release (`vX.Y.Z`) or a release line (`vX.Y`). |
 
 ---
 

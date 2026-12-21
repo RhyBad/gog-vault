@@ -64,7 +64,12 @@ Once the stack is up and you've **connected your GOG account** (see
 
 ## Storage insights & activity
 
-- **Storage insights** show how much space your archive uses and where it's going.
+- **Storage** shows what is really **on disk**: current backups plus any older versions still stored.
+  The trend chart, By type and Largest games split the two, and the parts add up to the total. Files
+  of a game whose backup is not complete yet are shown as "Not sorted yet".
+- **Older versions of one game** are under the game's **More** menu (the entry appears only when the
+  game has some). You can download the ones you tick to your device, or delete them. A version your
+  retention setting keeps is listed and can be downloaded, but is not deleted from there.
 - **Reclaim space** (on the Storage page) lists files left over from older game versions. Nothing is
   pre-selected: tick what you want gone, confirm once, and the result shows up in Activity. Only fully
   backed-up games are scanned, so files of an unfinished backup are never offered.
