@@ -23,14 +23,17 @@ local archive of the DRM-free installers and bonus content **you already own**.
 ## 📸 Screenshots
 
 A Plex-style dashboard for your GOG library — a safety-first home page, a cover-art grid with
-backup-status badges, a game-detail view with nested DLC/extras, and an Integrity (verify/repair)
-screen. It's fully responsive, so it works on phones and tablets too.
+backup-status badges, a game-detail view with nested DLC/extras, a Download dialog to get your files
+back, an Integrity (verify/repair) screen, and a Storage page that shows what you can reclaim. It's
+fully responsive, so it works on phones and tablets too.
 
-|                       **Overview** — Sync & back up                       |              **Library** — filter, sort & search               |
-| :-----------------------------------------------------------------------: | :-------------------------------------------------------: |
-| [![Overview](screenshots/overview.png)](screenshots/overview.png)         | [![Library](screenshots/library.png)](screenshots/library.png) |
-|                   **Game detail** — DLC, extras & actions                  |              **Integrity** — verify & repair              |
-| [![Game detail](screenshots/game-detail.png)](screenshots/game-detail.png) | [![Integrity](screenshots/integrity.png)](screenshots/integrity.png) |
+|                       **Overview** — Sync & back up                        |               **Library** — filter, sort & search                |
+| :------------------------------------------------------------------------: | :--------------------------------------------------------------: |
+|     [![Overview](screenshots/overview.png)](screenshots/overview.png)      |  [![Library](screenshots/library.png)](screenshots/library.png)  |
+|                 **Game detail** — DLC, extras & actions                    |           **Download** — get your installers back out            |
+| [![Game detail](screenshots/game-detail.png)](screenshots/game-detail.png) | [![Download](screenshots/download.png)](screenshots/download.png) |
+|                     **Integrity** — verify & repair                        |        **Reclaim space** — review leftover old versions          |
+|   [![Integrity](screenshots/integrity.png)](screenshots/integrity.png)     | [![Reclaim space](screenshots/reclaim.png)](screenshots/reclaim.png) |
 
 <sub>Click any shot to open it full size.</sub>
 
@@ -41,17 +44,20 @@ screen. It's fully responsive, so it works on phones and tablets too.
 - **Library sync** — your owned games, DLC, and packs, Plex-style (grouped or flat), with cover art.
 - **Filter, sort & search** — narrow the Library by genre, backup status, type, and platform (with live
   counts), search by title / developer / publisher, and sort by release date or most recently backed up.
-- **Backup & update detection** — download your installers; get told when GOG has a newer build.
+- **Backup & update detection** — back up your installers; get told when GOG has a newer build.
+- **Version retention + Reclaim space** — keep only the latest version of each game (default), one
+  previous, or all, globally or per game. Old installers already on disk are listed for you to review
+  before anything is deleted.
 - **Update notifications** — a heads-up (in-app pill, plus an optional webhook) when a newer version of
-  GOG Vault itself is available.
+  GOG Vault itself is available, with a **Check now** button in Settings.
 - **One-click "Sync & back up"** — from the Overview, sync and then back up everything that needs it in
   one go, after a confirm showing the size and game count; watch (or stop) it live in Activity.
 - **Built-in download manager** — watch every backup download live in an Activity **Queue**, see what's
   waiting, follow per-game progress on each cover, and **stop a whole scheduled run** in one click.
   Optionally **back up several games in parallel** (Settings → General; default 1).
 - **Integrity verify + repair** — checksums your archive and re-fetches anything corrupt or missing.
-- **Export** — pick the installers for your OS (game, DLC, bonus content) and download them back out
-  to local disk in one go.
+- **Download** — pick the installers for your OS (game, DLC, bonus content) and download them back out
+  to local disk in one go. A partial or damaged backup can still download its finished items.
 - **Scheduler & notifications** — automatic syncs/backups, with webhook alerts.
 - **Image archival** — caches each game's art locally so the UI keeps working through GOG CDN changes.
 - **Make it yours** — pick from 7 UI **themes** (a flat _Classic_ plus six chamfered palettes) and an
@@ -106,7 +112,7 @@ curl -O https://raw.githubusercontent.com/rhybad/gog-vault/main/docker-compose.y
 curl -O https://raw.githubusercontent.com/rhybad/gog-vault/main/.env.example
 
 # 2. Create the data folders the stack bind-mounts, so they're yours (not root-owned by Docker)
-mkdir -p archive db
+mkdir -p archive/ui db
 
 # 3. Create your .env and set the two REQUIRED values
 cp .env.example .env
@@ -151,14 +157,16 @@ Only **two** values are required; everything else has a sane default. Full refer
 | `DB_HOST_PATH`       |    no    |   `./db`    | Host path for the PostgreSQL data dir — small but precious.    |
 | `WEB_PORT`           |    no    |   `8080`    | Host port for the web UI.                                     |
 | `TZ`                 |    no    |    `UTC`    | Timezone schedule cron times run in — set e.g. `Asia/Seoul`.  |
-| `GV_VERSION`         |    no    |  `latest`   | Pin a release (e.g. `v0.7.0`) or track `latest`.              |
+| `GV_VERSION`         |    no    |  `latest`   | `latest`, one release (`vX.Y.Z`) or a release line (`vX.Y`).  |
 
 ---
 
 ## 💾 Your data
 
 - **Game backups + archived art** → `ARCHIVE_HOST_PATH` (default `./archive`). This is the data you care
-  about — keep it on storage you control and back it up like any other archive.
+  about — keep it on storage you control and back it up like any other archive. After a game update is
+  fully backed up and verified, the installer files it replaced are deleted unless you choose to keep
+  previous versions (Settings → Backup defaults).
 - **Database** → `DB_HOST_PATH` (default `./db`) on the host — it holds your library metadata and your
   **encrypted** GOG tokens (AES-256-GCM with your `APP_ENCRYPTION_KEY`). Small but precious; back it up.
 - **Redis** → a Docker named volume (transient queue/progress state).
@@ -173,8 +181,10 @@ Only the web UI port is published; the database, Redis, and API stay on the inte
 docker compose pull && docker compose up -d
 ```
 
-Schema migrations apply automatically on boot. Prefer deliberate upgrades? Pin `GV_VERSION` to a release
-tag in `.env`. Details: [`docs/updating.md`](docs/updating.md).
+Schema migrations apply automatically on boot. Prefer deliberate upgrades? Pin `GV_VERSION` in `.env` to
+a release (`vX.Y.Z`) or to a release line (`vX.Y` follows that line's patch releases only). Pulling
+images never changes your `docker-compose.yml`, so check the release notes for the rare manual step.
+Details: [`docs/updating.md`](docs/updating.md).
 
 ---
 

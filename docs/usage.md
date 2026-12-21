@@ -30,8 +30,11 @@ Once the stack is up and you've **connected your GOG account** (see
 - **Update detection** flags when GOG has a newer build than your local copy, so you can re-grab it.
 - **Scope filters** (per game or globally) let you choose platforms / languages / content types so you
   only download what you want.
-- **Parallel downloads** (Settings → General) back up several games at once — default **1** (one at a
+- **Parallel backups** (Settings → General) back up several games at once — default **1** (one at a
   time); raise it (up to 4) only on SSD/fast storage, since parallel writes can slow a single disk.
+- **Version retention** (Settings → Backup defaults, or per game under Edit contents) decides what
+  happens to the installers an update replaces: **Latest only** (default) deletes them once the new
+  version is fully backed up and verified; **Keep one previous** and **Keep all** keep them.
 
 ## Verify & repair
 
@@ -40,10 +43,15 @@ Once the stack is up and you've **connected your GOG account** (see
 - **One-click repair** re-fetches just the bad/missing pieces — including the files a backup that
   was stopped partway never finished — with no full re-download.
 
-## Restore
+## Download (get your files back)
 
-- The **Restore helper** streams any archived file back out to you when you need to reinstall — no digging
-  through folders.
+- **Download** is the main button on a backed-up game. It opens a dialog grouped into Game / DLC /
+  Bonus content, preselects what fits your device (Windows / macOS / Linux), and downloads everything
+  you ticked in one go — no digging through folders.
+- A backup that is only partly done (or has a damaged file) can still download its finished items; the
+  rest are greyed out with the reason.
+- In this app "download" always means archive → your device. Fetching from GOG into the archive is
+  called "back up".
 
 ## Schedule & notifications
 
@@ -57,6 +65,10 @@ Once the stack is up and you've **connected your GOG account** (see
 ## Storage insights & activity
 
 - **Storage insights** show how much space your archive uses and where it's going.
+- **Reclaim space** (on the Storage page) lists files left over from older game versions. Nothing is
+  pre-selected: tick what you want gone, confirm once, and the result shows up in Activity. Only fully
+  backed-up games are scanned, so files of an unfinished backup are never offered.
+- Runs that added games to your library carry a **"+N new"** chip in Activity; expand one to see them.
 - The **Activity** page is your **download manager** plus a full job history:
   - While anything is downloading, a **Queue** appears at the top — the active scheduled run with each
     game's live progress (**Stop** the one downloading, **Remove** the ones still waiting) plus any manual
@@ -74,7 +86,9 @@ Once the stack is up and you've **connected your GOG account** (see
 - **Theme** — 7 looks (a flat _Classic_ plus six chamfered palettes); your choice follows you across devices.
 - **Custom background** — upload an image to sit behind the main content area, with a dim slider so text
   stays readable.
-- **Parallel downloads** — how many games back up at once (1–4, default 1).
+- **Parallel backups** — how many games back up at once (1–4, default 1).
+- **Updates** — a daily check for a newer GOG Vault (on by default), plus a **Check now** button.
+- **Version retention** — Latest only (default), Keep one previous, or Keep all.
 - Schedules, scope defaults, notification webhooks, and connection management all live here.
 
 ## Tips

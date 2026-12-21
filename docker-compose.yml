@@ -8,7 +8,8 @@
 #   2.  docker compose up -d
 #   3.  open http://<your-host>:8080  ->  connect your GOG account  ->  sync your library
 #
-# Images track :latest by default; pin a specific release with GV_VERSION=vX.Y.Z in .env if you want.
+# Images track :latest by default; pin a release (GV_VERSION=vX.Y.Z) or a release line (vX.Y, vX)
+# in .env if you want.
 # Your game backups + archived art live under ARCHIVE_HOST_PATH (default ./archive); the Postgres
 # data dir lives under DB_HOST_PATH (default ./db); Redis uses a named volume. ONLY the web UI port
 # is published — db / redis / api stay on the internal Docker network. The api + worker apply DB
@@ -57,7 +58,8 @@ services:
       API_PORT: 3000
       ARCHIVE_PATH: /data/archive
       APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?set APP_ENCRYPTION_KEY in .env (openssl rand -base64 32)}
-      # Schedule cron times are interpreted in this zone.
+      # Schedule cron times are interpreted in this zone. Default UTC; set TZ in .env to your local
+      # zone (e.g. Asia/Seoul) so "0 3 * * *" runs at 3 AM your time, not 3 AM UTC.
       TZ: ${TZ:-UTC}
     depends_on:
       db:
@@ -69,6 +71,9 @@ services:
     volumes:
       # Read-only: the api only streams archived files back out for restore; it never writes them.
       - ${ARCHIVE_HOST_PATH:-./archive}:/data/archive:ro
+      # Read-write, ui/ only: the dashboard's own uploads (the custom background image). Game files
+      # stay read-only to the api.
+      - ${ARCHIVE_HOST_PATH:-./archive}/ui:/data/archive/ui
     healthcheck:
       test: ['CMD', 'wget', '-qO-', 'http://localhost:3000/api/health']
       interval: 15s

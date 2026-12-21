@@ -19,14 +19,14 @@ Only **two** values are required. Everything else has a sensible default.
 
 | Variable     | Default  | What it does                                                                            |
 | ------------ | -------- | --------------------------------------------------------------------------------------- |
-| `GV_VERSION` | `latest` | Which published image tag to run. Pin a release (e.g. `v0.7.0`) or track `latest`.      |
+| `GV_VERSION` | `latest` | Which published image tag to run: `latest`, one release (`vX.Y.Z`), or a release line (`vX.Y` gets that line's patch releases only; `vX` gets everything in a major version). |
 | `WEB_PORT`   | `8080`   | Host port for the web UI → `http://<your-host>:<WEB_PORT>`. Only this port is published. |
 
 ## Storage
 
 | Variable            | Default     | What it does                                                                                                |
 | ------------------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| `ARCHIVE_HOST_PATH` | `./archive` | Host path where **game backups + archived cover/poster/background art** are written. Point at a big disk / NAS share. Created on first run. The worker writes here; the api reads it (read-only) to stream restores. |
+| `ARCHIVE_HOST_PATH` | `./archive` | Host path where **game backups + archived cover/poster/background art** are written. Point at a big disk / NAS share. Created on first run. The worker writes here; the api reads it (read-only) to stream downloads, and writes only to its `ui/` subfolder (the custom background image). |
 | `DB_HOST_PATH`      | `./db`      | Host path for the **PostgreSQL data dir** (library metadata + your encrypted GOG tokens). Small but precious — back it up. Created on first run; Postgres stores under a `pgdata/` subdir of it. |
 
 ## Database (optional)

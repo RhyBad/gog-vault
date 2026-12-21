@@ -8,6 +8,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > ⚠️ **Beta / pre-release (v0.x).** GOG Vault is still early and changing fast, and updates may include
 > **one-way database migrations**. Back up before upgrading — see [Updating](docs/updating.md).
 
+## [0.11.0] - 2026-12-21
+
+> **⚠️ Two things to know before you update.**
+>
+> 1. **One manual step for existing installs.** Pulling new images does not change your
+>    `docker-compose.yml`. For the custom background upload to work, add this line to the `api`
+>    service's `volumes:`, right under the existing `…:/data/archive:ro` line, then
+>    `docker compose up -d`:
+>    `- ${ARCHIVE_HOST_PATH:-./archive}/ui:/data/archive/ui`
+> 2. **Game updates now delete the files they replace.** The default is **Latest only**. To keep
+>    older installers, change **Settings → Backup defaults → Version retention policy** first.
+
+### Added
+
+- **Reclaim space.** Storage lists files left over from older game versions and lets you review and
+  delete them. Nothing is pre-selected, and only fully backed-up games are scanned.
+- **Version retention is a real setting.** Latest only (default), Keep one previous, or Keep all, in
+  Settings → Backup defaults and per game under Edit contents.
+- **Download what is finished.** A partial or damaged backup can download its completed items; the
+  rest are greyed out with the reason.
+- **Check now.** A button in Settings → General checks for a new GOG Vault version on demand.
+- **New titles in Activity.** Runs that added games show a "+N new" chip and list them when expanded.
+- **Release-line image tags.** Images are also tagged `vX.Y` and `vX`, so `GV_VERSION=v0.11` follows
+  that line's patch releases only.
+
+### Changed
+
+- **Updates no longer pile up old installers.** Once an update is fully backed up and verified, the
+  files it replaced are deleted according to the retention setting. Files already on disk are never
+  removed automatically; use Reclaim space for those.
+- **"Export" is now "Download"**, and it is the main button on a healthy backup, with Verify second.
+  "Re-download" is now "Back up again", under More.
+- **Game detail window.** Wider, with a larger poster; a long description scrolls in its own box
+  instead of pushing files and DLC down. One main button per state, everything else under More.
+- **List view shows landscape covers** instead of small portrait posters.
+- **Clearer wording.** "Parallel downloads" is "Parallel backups"; the update switch is "Check daily".
+
+### Fixed
+
+- **Custom background upload failed with the shipped compose file** (`EROFS: read-only file system`).
+  The api now gets a writable `ui/` mount; existing installs add the one line above.
+- **Game descriptions** no longer show raw codes like `&amp;` or store boilerplate.
+- **The page behind a dialog no longer shifts sideways** when the dialog opens.
+- **The sidebar update notice** is readable in every theme.
+
 ## [0.10.1] - 2026-12-21
 
 ### Fixed

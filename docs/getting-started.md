@@ -38,12 +38,13 @@ curl -O https://raw.githubusercontent.com/rhybad/gog-vault/main/docker-compose.y
 curl -O https://raw.githubusercontent.com/rhybad/gog-vault/main/.env.example
 
 # Create the storage folders now, so they're owned by your user (not root):
-mkdir -p archive db
+mkdir -p archive/ui db
 ```
 
 (No `curl`? Just download those two files from this repo and put them in a folder.)
 
-> 📁 `archive` and `db` match the default `ARCHIVE_HOST_PATH=./archive` and `DB_HOST_PATH=./db`. Creating
+> 📁 `archive` and `db` match the default `ARCHIVE_HOST_PATH=./archive` and `DB_HOST_PATH=./db`
+> (`archive/ui` holds the dashboard's own uploads, such as a custom background image). Creating
 > them yourself up front means Docker doesn't create them as `root` on first run — which is what avoids
 > the classic "permission denied writing backups" snag. If you point either path somewhere else in step 4
 > (a big disk or NAS share), create **that** folder instead.

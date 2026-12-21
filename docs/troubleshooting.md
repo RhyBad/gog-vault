@@ -19,6 +19,11 @@ docker compose logs --tail=200 api worker web
 The stack refuses to start without the two required values. Edit `.env` and set both
 (`APP_ENCRYPTION_KEY` = `openssl rand -base64 32`). See [Configuration](configuration.md).
 
+### Uploading a background image fails with `EROFS: read-only file system`
+
+Your `docker-compose.yml` is from before v0.11.0 and lacks the api's writable `ui/` mount. Add the one
+line described in [Updating → When the compose file changes](updating.md#when-the-compose-file-changes).
+
 ### Web UI loads but shows errors / blank, or 502
 
 On **first boot** the `api` container runs database migrations before it's ready — give it a minute.

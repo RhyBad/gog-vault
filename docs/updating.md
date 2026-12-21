@@ -36,10 +36,45 @@ Database schema migrations are applied **automatically on boot** — you don't r
 In `.env`:
 
 - `GV_VERSION=latest` — always pull the newest published build on `docker compose pull`. Simplest.
-- `GV_VERSION=v0.1.0` — pin a specific release and upgrade deliberately by bumping the tag. Recommended if
-  you'd rather control exactly when you move versions.
+- `GV_VERSION=vX.Y.Z` (for example `v0.11.0`) — pin a specific release and upgrade deliberately by bumping
+  the tag. Recommended if you'd rather control exactly when you move versions.
+- `GV_VERSION=vX.Y` (for example `v0.11`) — follow one release line: you get its patch releases (bug and
+  security fixes) on `docker compose pull`, but not the next minor version. `vX` follows everything
+  within a major version. Available from v0.11.0.
 
 After changing `GV_VERSION`, run the two commands above.
+
+## When the compose file changes
+
+`docker compose pull` updates the images, never your `docker-compose.yml`. A release that changes the
+compose file says so at the top of its notes. So far there is one:
+
+**v0.11.0 — writable `ui/` folder for the custom background.** The api mounts your archive read-only,
+so on a compose file from before v0.11.0, uploading a background image (Settings → General) fails with
+`EROFS: read-only file system`. To fix it:
+
+```bash
+mkdir -p archive/ui        # or ui/ under your ARCHIVE_HOST_PATH, so the folder is yours, not root's
+```
+
+Then add one line to the `api` service's `volumes:`, right under the existing `…:/data/archive:ro`
+line (same indentation), and run `docker compose up -d`:
+
+```text
+      - ${ARCHIVE_HOST_PATH:-./archive}:/data/archive:ro
+      - ${ARCHIVE_HOST_PATH:-./archive}/ui:/data/archive/ui   # ← add this line
+```
+
+Only the `ui/` subfolder becomes writable; game files stay read-only to the api. Or simply download
+the current [`docker-compose.yml`](../docker-compose.yml) again if you never edited yours.
+
+## What v0.11.0 changes about old versions
+
+From v0.11.0, once a game update is fully backed up and verified, GOG Vault **deletes the installer
+files that update replaced**. The default is **Latest only**. If you want to keep older installers,
+set **Settings → Backup defaults → Version retention policy** (or a single game's under Edit contents)
+to _Keep one previous_ or _Keep all_ before the next update runs. Files that were already left over
+from earlier versions are never deleted automatically — review them under **Storage → Reclaim space**.
 
 ## Check what's new
 
