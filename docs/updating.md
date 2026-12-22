@@ -47,11 +47,18 @@ After changing `GV_VERSION`, run the two commands above.
 ## When the compose file changes
 
 `docker compose pull` updates the images, never your `docker-compose.yml`. A release that changes the
-compose file says so at the top of its notes. So far there is one:
+compose file says so at the top of its notes. So far:
+
+- **v0.11.0** added one line that background image uploads need (below).
+- **v0.12.0** needs no change. It offers two optional ones: [Redis → Valkey](#redis--valkey-optional)
+  and [Run as a normal user](configuration.md#run-as-a-normal-user-optional).
+
+When something does not work because your compose file is missing a change, the app says so: from
+v0.12.0 `docker compose logs api` (or `worker`) names the cause and the line to change.
 
 **v0.11.0 — writable `ui/` folder for the custom background.** The api mounts your archive read-only,
 so on a compose file from before v0.11.0, uploading a background image (Settings → General) fails with
-`EROFS: read-only file system`. To fix it:
+`EROFS: read-only file system`. From v0.12.0 the Settings card shows the line to add. To fix it:
 
 ```bash
 mkdir -p archive/ui        # or ui/ under your ARCHIVE_HOST_PATH, so the folder is yours, not root's
@@ -65,8 +72,55 @@ line (same indentation), and run `docker compose up -d`:
       - ${ARCHIVE_HOST_PATH:-./archive}/ui:/data/archive/ui   # ← add this line
 ```
 
-Only the `ui/` subfolder becomes writable; game files stay read-only to the api. Or simply download
-the current [`docker-compose.yml`](../docker-compose.yml) again if you never edited yours.
+Only the `ui/` subfolder becomes writable; game files stay read-only to the api.
+
+If you never edited your compose file you can also download the current
+[`docker-compose.yml`](../docker-compose.yml) again. Since v0.12.0 that file uses Valkey with a new
+volume name, so taking it also empties the job queue: do it while nothing is running or queued, as
+described next.
+
+### Redis → Valkey (optional)
+
+**You don't have to do anything: your existing `docker-compose.yml` keeps working, with Redis, on new
+GOG Vault versions.** From v0.12.0, new installs use [Valkey](https://valkey.io), the open-source
+Redis-compatible fork, because its image has fewer known security findings.
+
+If you want to switch an existing install:
+
+1. Wait until Activity shows nothing running or queued (backups, verifies, clean-ups). The switch
+   empties the queue: a job caught by it never finishes and has to be stopped in Activity. Your
+   schedules, history and settings are kept (they live in the database).
+2. In `docker-compose.yml`, change these lines of the `redis` service together. The image and the
+   volume name (it appears twice) are the ones that matter; leave the service name `redis` as it is:
+
+   ```text
+     redis:
+       image: valkey/valkey:8-alpine                        # was redis:7-alpine
+       command: ['valkey-server', '--appendonly', 'yes']    # was redis-server
+       volumes:
+         - valkey-data:/data                                # was redis-data:/data
+       healthcheck:
+         test: ['CMD', 'valkey-cli', 'ping']                # was redis-cli
+
+   volumes:
+     valkey-data:                                           # was redis-data:
+   ```
+
+3. Apply it:
+
+   ```bash
+   docker compose up -d
+   ```
+
+   Only the queue store is replaced. From v0.12.0 the app notices the new, empty store and registers
+   your schedules again by itself (`docker compose logs api` shows `reconciled N enabled
+schedule(s)`). On an older app version, also run `docker compose restart api`.
+
+> **Never change the image alone.** Valkey 8 can't open data written by Redis 7.4: the container keeps
+> restarting with `Can't handle RDB format version 12` and the app stays down. If that happened, put
+> `redis:7-alpine` back (your data is untouched) or rename the volume as above.
+
+Once everything works, `docker volume rm gog-vault_redis-data` removes the old, unused volume.
 
 ## What v0.11.0 changes about old versions
 

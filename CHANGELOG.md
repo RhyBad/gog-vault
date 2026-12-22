@@ -8,6 +8,57 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > ⚠️ **Beta / pre-release (v0.x).** GOG Vault is still early and changing fast, and updates may include
 > **one-way database migrations**. Back up before upgrading — see [Updating](docs/updating.md).
 
+## [0.12.0] - 2026-12-23
+
+### Added
+
+- **Stop a running clean-up.** Reclaim space shows progress (files done, space freed) and a Stop
+  button, in the dialog and on the Storage page. Files already deleted stay deleted; the rest stay
+  listed.
+- **Run as a normal user (optional).** Set `PUID` and `PGID` in `.env` and the api and worker stop
+  running as root, so backed-up files belong to your user. Unset, nothing changes.
+
+### Changed
+
+- **"All files" replaces "Older versions" under a game's More menu.** One window lists everything in
+  the game's folder: the current backup, older versions, and files not sorted yet. It also opens for
+  a game whose backup is unfinished.
+- **Older versions can be downloaded while a backup is unfinished or running**; deleting them waits
+  until the backup is complete.
+- **New installs use Valkey 8 instead of Redis 7** as the queue store. Existing installs keep working
+  as they are; switching is optional and described in the README.
+- **Setup problems explain themselves.** A missing `ui` mount, an archive folder the app cannot
+  write to, and an unreachable Redis/Valkey each log one clear message with the fix. The background
+  image card shows it too.
+- **Storage counts the known older versions of unfinished games as older**, not as "Not sorted yet".
+- **A clean-up re-checks before every file**, so a backup that starts for a game mid clean-up keeps
+  that game's remaining files. Its dialog can be closed while it runs.
+
+### Fixed
+
+- **An update that keeps the same file name no longer overwrites the old version.** The old file is
+  set aside in a `_previous` folder until the new one is verified, then kept or deleted by your
+  version setting. Such versions show "replaced <date>" in the All files window.
+- **Verify no longer hides a waiting update**: a game with an update available stays "Update
+  available" after a Verify.
+- **A backup that could not write any file is marked failed**, with the reason, instead of
+  "Completed · 0 files".
+- **Schedules are registered again when the queue store comes back empty**, without restarting the
+  api.
+- **Clean-up sizes read the same everywhere**: Activity, notifications and the review dialog use the
+  Storage page's format ("1.23 TB", "462 GB"), not "1.2 TB" or "462.0 GB".
+- **Overview's recent activity names runs correctly**: a clean-up reads "Archive clean-up" (was a
+  raw "RECLAIM") and a manual Sync & back up is no longer titled "Scheduled backup".
+- **The sidebar's connection card stays on one line** in the Notch themes: "GOG connection" and
+  "Refresh token" no longer wrap.
+- **The "Other files" hint in Reclaim space no longer uses the warning colour**, which now means
+  only older versions.
+- **Titles containing `<…>` no longer show a stray closing tag.**
+
+### Security
+
+- **Translation library updated** (i18next 27, react-i18next 18), which clears its open advisory.
+
 ## [0.11.1] - 2026-12-22
 
 ### Added

@@ -10,6 +10,7 @@ These images are referenced by the main [README](../README.md#-screenshots) and 
 | `download.png`    | The Download dialog (pick installers for your OS)                 |
 | `integrity.png`   | The Integrity (verify / repair) screen                            |
 | `storage.png`     | The Storage page: size on disk, current and older versions        |
+| `all-files.png`   | A game's All files window (More menu), from the v0.12.0 notes     |
 | `reclaim.png`     | Storage → Reclaim space (kept: the v0.11.0 release notes link it) |
 | `export.png`      | The old Export dialog (kept: the v0.10.0 release notes link it)   |
 

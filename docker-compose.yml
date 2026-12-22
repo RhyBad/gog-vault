@@ -11,9 +11,9 @@
 # Images track :latest by default; pin a release (GV_VERSION=vX.Y.Z) or a release line (vX.Y, vX)
 # in .env if you want.
 # Your game backups + archived art live under ARCHIVE_HOST_PATH (default ./archive); the Postgres
-# data dir lives under DB_HOST_PATH (default ./db); Redis uses a named volume. ONLY the web UI port
-# is published — db / redis / api stay on the internal Docker network. The api + worker apply DB
-# migrations automatically on boot.
+# data dir lives under DB_HOST_PATH (default ./db); the queue store (Valkey) uses a named volume.
+# ONLY the web UI port is published — db / redis / api stay on the internal Docker network. The api
+# applies DB migrations automatically on boot.
 name: gog-vault
 
 services:
@@ -36,19 +36,24 @@ services:
       retries: 5
 
   redis:
-    image: redis:7-alpine
+    # Valkey: the open-source, Redis-compatible fork. The service keeps the name `redis` because the
+    # api + worker reach it by that name. The volume name is new on purpose: Valkey 8 cannot open data
+    # written by Redis 7.4 and exits, so never point this image at an old Redis volume.
+    image: valkey/valkey:8-alpine
     restart: unless-stopped
-    command: ['redis-server', '--appendonly', 'yes']
+    command: ['valkey-server', '--appendonly', 'yes']
     volumes:
-      - redis-data:/data
+      - valkey-data:/data
     healthcheck:
-      test: ['CMD', 'redis-cli', 'ping']
+      test: ['CMD', 'valkey-cli', 'ping']
       interval: 10s
       timeout: 5s
       retries: 5
 
   api:
     image: ghcr.io/rhybad/gog-vault-api:${GV_VERSION:-latest}
+    # Optional: run as a normal user so files are not root-owned (PUID/PGID in .env; default root).
+    user: '${PUID:-0}:${PGID:-0}'
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -83,6 +88,8 @@ services:
 
   worker:
     image: ghcr.io/rhybad/gog-vault-worker:${GV_VERSION:-latest}
+    # Optional: run as a normal user so files are not root-owned (PUID/PGID in .env; default root).
+    user: '${PUID:-0}:${PGID:-0}'
     restart: unless-stopped
     environment:
       NODE_ENV: production
@@ -117,4 +124,4 @@ services:
       retries: 5
 
 volumes:
-  redis-data:
+  valkey-data:

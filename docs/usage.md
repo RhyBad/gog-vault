@@ -67,12 +67,15 @@ Once the stack is up and you've **connected your GOG account** (see
 - **Storage** shows what is really **on disk**: current backups plus any older versions still stored.
   The trend chart, By type and Largest games split the two, and the parts add up to the total. Files
   of a game whose backup is not complete yet are shown as "Not sorted yet".
-- **Older versions of one game** are under the game's **More** menu (the entry appears only when the
-  game has some). You can download the ones you tick to your device, or delete them. A version your
-  retention setting keeps is listed and can be downloaded, but is not deleted from there.
+- **All files** (a game's **More** menu) lists everything in that game's folder: the current backup,
+  older versions, and files not sorted yet. The entry appears when the folder holds more than the
+  current backup. You can download the older versions you tick to your device, or delete them once
+  the game's backup is complete. A version your retention setting keeps is listed and can be
+  downloaded, but is not deleted from there. Files not sorted yet are listed only.
 - **Reclaim space** (on the Storage page) lists files left over from older game versions. Nothing is
-  pre-selected: tick what you want gone, confirm once, and the result shows up in Activity. Only fully
-  backed-up games are scanned, so files of an unfinished backup are never offered.
+  pre-selected: tick what you want gone, confirm once, and the result shows up in Activity. A clean-up
+  shows its progress and can be stopped; files already deleted stay deleted and the rest stay listed.
+  Only fully backed-up games are offered, so files of an unfinished backup are never deleted.
 - Runs that added games to your library carry a **"+N new"** chip in Activity; expand one to see them.
 - The **Activity** page is your **download manager** plus a full job history:
   - While anything is downloading, a **Queue** appears at the top — the active scheduled run with each

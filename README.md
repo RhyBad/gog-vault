@@ -47,9 +47,10 @@ fully responsive, so it works on phones and tablets too.
 - **Backup & update detection** — back up your installers; get told when GOG has a newer build.
 - **Version retention + Reclaim space** — keep only the latest version of each game (default), one
   previous, or all, globally or per game. Old installers already on disk are listed for you to review
-  before anything is deleted.
+  before anything is deleted, and a clean-up that is running can be stopped.
 - **Storage that matches the disk** — see what is really on disk, split into current backups and older
-  versions. A game's older versions can be downloaded or deleted from its More menu.
+  versions. A game's **All files** window (More menu) lists everything in its folder and lets you
+  download or delete older versions.
 - **Update notifications** — a heads-up (in-app pill, plus an optional webhook) when a newer version of
   GOG Vault itself is available, with a **Check now** button in Settings.
 - **One-click "Sync & back up"** — from the Overview, sync and then back up everything that needs it in
@@ -160,6 +161,9 @@ Only **two** values are required; everything else has a sane default. Full refer
 | `WEB_PORT`           |    no    |   `8080`    | Host port for the web UI.                                    |
 | `TZ`                 |    no    |    `UTC`    | Timezone schedule cron times run in — set e.g. `Asia/Seoul`. |
 | `GV_VERSION`         |    no    |  `latest`   | `latest`, one release (`vX.Y.Z`) or a release line (`vX.Y`). |
+| `PUID` / `PGID`      |    no    | `0` (root)  | Run as a normal user: see [Run as a normal user][run-as].    |
+
+[run-as]: docs/configuration.md#run-as-a-normal-user-optional
 
 ---
 
@@ -168,12 +172,15 @@ Only **two** values are required; everything else has a sane default. Full refer
 - **Game backups + archived art** → `ARCHIVE_HOST_PATH` (default `./archive`). This is the data you care
   about — keep it on storage you control and back it up like any other archive. After a game update is
   fully backed up and verified, the installer files it replaced are deleted unless you choose to keep
-  previous versions (Settings → Backup defaults).
+  previous versions (Settings → Backup defaults). When an update reuses a file name, the old file
+  waits in a `_previous` folder inside that game's folder until the new one is verified.
 - **Database** → `DB_HOST_PATH` (default `./db`) on the host — it holds your library metadata and your
   **encrypted** GOG tokens (AES-256-GCM with your `APP_ENCRYPTION_KEY`). Small but precious; back it up.
-- **Redis** → a Docker named volume (transient queue/progress state).
+- **Job queue** (Valkey, a Redis-compatible store) → a Docker named volume (transient queue/progress
+  state).
 
-Only the web UI port is published; the database, Redis, and API stay on the internal Docker network.
+Only the web UI port is published; the database, the job queue, and the API stay on the internal
+Docker network.
 
 ---
 
@@ -185,7 +192,8 @@ docker compose pull && docker compose up -d
 
 Schema migrations apply automatically on boot. Prefer deliberate upgrades? Pin `GV_VERSION` in `.env` to
 a release (`vX.Y.Z`) or to a release line (`vX.Y` follows that line's patch releases only). Pulling
-images never changes your `docker-compose.yml`, so check the release notes for the rare manual step.
+images never changes your `docker-compose.yml`, so check the release notes for the rare manual step
+(v0.12.0 needs none).
 Details: [`docs/updating.md`](docs/updating.md).
 
 ---
